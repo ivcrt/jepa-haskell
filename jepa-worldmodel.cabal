@@ -13,7 +13,7 @@ description:
 license:            MIT
 license-file:       LICENSE
 author:             Ivan Carriot
-maintainer:         ivan@example.com
+maintainer:         icarriot@ensc.fr
 build-type:         Simple
 extra-source-files: README.md
 
