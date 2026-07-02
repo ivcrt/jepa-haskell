@@ -1,0 +1,21 @@
+-- cabal.project for jepa-worldmodel.
+--
+-- hasktorch (0.2.1.x) is a binding to libtorch (the PyTorch C++ backend) and is
+-- officially supported on Linux and macOS only. On those platforms, reference
+-- the package from Hackage:
+--
+packages: ./jepa-worldmodel.cabal
+--
+-- To pull hasktorch from Hackage, cabal will resolve `hasktorch` from the
+-- default index automatically; no source-repository-package block is required.
+-- If you prefer a pinned source checkout (recommended for reproducibility on
+-- Linux/macOS), uncomment the block below and adjust the revision/tag.
+--
+-- source-repository-package
+--   type: git
+--   location: https://github.com/hasktorch/hasktorch
+--   tag: <commit-or-tag>
+--
+-- libtorch itself (the C++ dependency) is NOT provided by cabal. Fetch it via
+-- the hasktorch `deps/get-deps.sh` script (CPU by default), or use the
+-- hasktorch-skeleton Nix project. See the README and the spec (§1.2).

@@ -1,0 +1,60 @@
+cabal-version:      2.4
+name:               jepa-worldmodel
+version:            0.1.0.0
+synopsis:           Action-conditioned JEPA world model for a gridworld, in Haskell/hasktorch.
+description:
+  A latent, non-generative world model: an online MLP encoder maps a gridworld
+  observation to a latent, an action-conditioned predictor predicts the next
+  latent, and the loss is a smooth-L1 regression in latent space against the
+  output of a stop-gradiented EMA target encoder (BYOL / I-JEPA style).
+  .
+  See plan.md / README.md for the full architecture and references.
+
+license:            MIT
+license-file:       LICENSE
+author:             Ivan Carriot
+maintainer:         ivan@example.com
+build-type:         Simple
+extra-source-files: README.md
+
+common warnings
+    ghc-options: -Wall
+
+common extensions
+    default-language: Haskell2010
+    default-extensions:
+        RecordWildCards
+      , DeriveGeneric
+      , MultiParamTypeClasses
+      , FlexibleContexts
+      , FlexibleInstances
+      , ScopedTypeVariables
+
+library
+    import:           warnings, extensions
+    hs-source-dirs:   src
+    exposed-modules:
+        Env.GridWorld
+      , Data.Collect
+      , Model.Encoder
+      , Model.Predictor
+      , Model.WorldModel
+      , Train
+      , Eval
+    build-depends:
+        base        >=4.14 && <5
+      , hasktorch
+      , mtl
+      , random
+      , vector
+    default-language: Haskell2010
+
+executable jepa-worldmodel
+    import:           warnings, extensions
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:
+        base        >=4.14 && <5
+      , hasktorch
+      , jepa-worldmodel
+    default-language: Haskell2010
